@@ -65,7 +65,7 @@ buttons too:
 | Start + Select | quit |
 
 In menus the D-Pad or Circle Pad moves a highlight over the options, **A** picks one, **B** goes
-back and **L / R / X** press the icons in the corners.
+back and **L / R / X** press the icons in the corners. Left and right move the sliders in Settings.
 
 The game's 3D mode works and can be turned on from its Options menu. It costs a lot of speed,
 at least in the O3DS (device where i tested).

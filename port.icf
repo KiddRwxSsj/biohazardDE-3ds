@@ -8,7 +8,7 @@ TextureRGB565=1
 Mipmaps=1
 
 # Menus: d-pad / circle pad move the highlight, A selects, B back,
-#        L / R page left / right, X skip.
+#        L / R page left / right, X skip. Left / right move a slider.
 # Gameplay: circle pad / d-pad move, hold R to aim the gun, hold L for the
 #           knife, A shoots or slashes with whatever is out and opens doors /
 #           uses things otherwise, Y puts the weapon away, X, SELECT or START

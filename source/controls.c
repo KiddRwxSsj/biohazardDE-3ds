@@ -16,6 +16,7 @@
 #define TOUCH_MANAGER 0x171000
 #define VT_BUTTON 0x142f68
 #define VT_ANALOGUE_PAD 0x152c28
+#define VT_SLIDER 0x143168
 
 #define MAX_TARGETS 64
 #define CPAD_MAX 156
@@ -47,6 +48,7 @@ static hud_button hud[] = {
 #define NHUD (sizeof(hud) / sizeof(hud[0]))
 
 static rect targets[MAX_TARGETS];
+static int slider_x[MAX_TARGETS];
 static int ntargets;
 static int in_game;
 static rect pad;
@@ -133,7 +135,9 @@ static void scan(void)
 		if (vt == VT_ANALOGUE_PAD) {
 			in_game = 1;
 			pad = r;
-		} else if (vt == VT_BUTTON && r.h > 20 && ntargets < MAX_TARGETS) {
+		} else if ((vt == VT_BUTTON || vt == VT_SLIDER) && r.h > 20 && ntargets < MAX_TARGETS) {
+			/* sliders keep their value at +0x7c, 4096 is the far right */
+			slider_x[ntargets] = vt == VT_SLIDER ? r.x + rd16(o + 0x7c) * r.w / 4096 : -1;
 			targets[ntargets++] = r;
 		}
 	}
@@ -216,6 +220,21 @@ static int first_target(void)
 	return best;
 }
 
+/*
+ * The game rounds a touch down to one of 9 or 15 steps on a 250 px slider, so
+ * these offsets from the current value land one step away on both kinds.
+ */
+static void slide(int i, int dir)
+{
+	const rect *r = &targets[i];
+	int x = slider_x[i] + (dir > 0 ? 30 : -8);
+
+	if (x < r->x) x = r->x;
+	if (x > r->x + r->w - 1) x = r->x + r->w - 1;
+	tap(r);
+	finger_x = x;
+}
+
 static uint32_t layout_hash(void)
 {
 	uint32_t h = 0;
@@ -250,6 +269,11 @@ static void menu_poll(uint32_t held, uint32_t pressed)
 	if (pressed & KEY_DDOWN) {
 		int n = step(selected, 0, 1);
 		if (n >= 0) selected = n;
+	}
+	if (slider_x[selected] >= 0) {
+		if (pressed & (KEY_DLEFT | KEY_DRIGHT))
+			slide(selected, pressed & KEY_DRIGHT ? 1 : -1);
+		pressed &= ~(KEY_DLEFT | KEY_DRIGHT | KEY_A);
 	}
 	if (pressed & KEY_DLEFT) {
 		int n = step(selected, -1, 0);
