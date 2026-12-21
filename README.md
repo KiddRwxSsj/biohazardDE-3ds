@@ -21,18 +21,23 @@ Grab `ResidentEvilDegeneration.cia` from the [Releases](../../releases) page and
 FBI. You need a 3DS with Luma3DS.
 
 Then the game files. Open your `.apk` with any zip tool and take these four out of its `assets/`
-folder: `biohazard.s3e`, `main.dz`, `s3e.icf` and `app.icf`. Make a folder called `reDe` at the
-root of your SD card and copy them in, together with `port.icf` from this repo, like this:
+folder: `biohazard.s3e`, `main.dz`, `s3e.icf` and `app.icf`. Make a folder called `reDe` inside
+the `3ds` folder of your SD card and copy them in, together with `port.icf` from this repo, like
+this:
 
 ```
 SD card
-└── reDe/
-    ├── biohazard.s3e
-    ├── main.dz
-    ├── s3e.icf
-    ├── app.icf
-    └── port.icf
+└── 3ds/
+    └── reDe/
+        ├── biohazard.s3e
+        ├── main.dz
+        ├── s3e.icf
+        ├── app.icf
+        └── port.icf
 ```
+
+Older versions had `reDe` at the root of the card. That still works, or move the whole folder to
+`3ds/` and your saves go with it.
 
 Keep the names exactly as they are. You don't need `intro.mp4` or anything else from the apk, and
 your files are only read, never modified.
@@ -40,8 +45,8 @@ your files are only read, never modified.
 For sound you also need a DSP dump at `sdmc:/3ds/dspfirm.cdc`. If you don't have one, run DSP1
 once. Without it the game still runs, just silent.
 
-Then launch it from the HOME menu. Saves go to `sdmc:/reDe/` (`savedata1.i3d`, `savedata2.i3d`)
-and the log is at `sdmc:/reDe/log.txt`.
+Then launch it from the HOME menu. Saves (`savedata1.i3d`, `savedata2.i3d`) and `log.txt` go to
+that same folder.
 
 ## Controls
 

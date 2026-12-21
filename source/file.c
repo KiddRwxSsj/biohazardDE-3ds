@@ -44,7 +44,7 @@ static char *host_path(const char *name, char *out, size_t len)
 	while (*name == '/' || *name == '\\')
 		name++;
 
-	snprintf(out, len, DATA_DIR "/%s", name);
+	snprintf(out, len, "%s", name);
 	for (char *c = out; *c; c++)
 		if (*c == '\\')
 			*c = '/';
@@ -220,7 +220,7 @@ int32_t s3eFileGetError(void)
 
 int32_t s3eSecureStorageGet(void *buf, uint16_t size)
 {
-	FILE *fp = fopen(DATA_DIR "/secure.bin", "rb");
+	FILE *fp = fopen("secure.bin", "rb");
 	if (!fp)
 		return S3E_RESULT_ERROR;
 	fread(buf, 1, size, fp);
@@ -230,7 +230,7 @@ int32_t s3eSecureStorageGet(void *buf, uint16_t size)
 
 int32_t s3eSecureStoragePut(const void *buf, uint16_t size)
 {
-	FILE *fp = fopen(DATA_DIR "/secure.bin", "wb");
+	FILE *fp = fopen("secure.bin", "wb");
 	if (!fp)
 		return S3E_RESULT_ERROR;
 	fwrite(buf, 1, size, fp);

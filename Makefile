@@ -19,7 +19,7 @@ SOURCES		:=	source
 INCLUDES	:=	source
 
 APP_TITLE	:=	Resident Evil Degeneration
-APP_DESCRIPTION	:=	Game data in sdmc:/reDe
+APP_DESCRIPTION	:=	Game data in sdmc:/3ds/reDe
 APP_AUTHOR	:=	KiddRwxSsj
 
 # makerom and bannertool from tools/bin if they're there, otherwise from PATH

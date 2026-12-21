@@ -1,4 +1,4 @@
-# Copy next to biohazard.s3e on the SD card (sdmc:/reDe/).
+# Copy next to biohazard.s3e on the SD card (sdmc:/3ds/reDe/).
 [PORT]
 # 84cba: 3D defaults to off on a fresh save so the game draws each frame once.
 #        It can still be turned on from Options.

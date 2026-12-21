@@ -159,9 +159,9 @@ static void load_icf(const char *path)
 
 void config_load(void)
 {
-	load_icf(DATA_DIR "/s3e.icf");
-	load_icf(DATA_DIR "/app.icf");
-	load_icf(DATA_DIR "/port.icf");
+	load_icf("s3e.icf");
+	load_icf("app.icf");
+	load_icf("port.icf");
 }
 
 int32_t s3eConfigGetInt(const char *group, const char *key, int32_t *out)

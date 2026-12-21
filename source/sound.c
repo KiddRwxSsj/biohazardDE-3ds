@@ -194,7 +194,7 @@ void sound_init(void)
 
 	/* [PORT] DumpAudio=seconds writes the mix as raw 16-bit mono to audio.raw, for checking by ear */
 	int secs = port_option("DumpAudio", 0);
-	if (secs > 0 && (dump = fopen(DATA_DIR "/audio.raw", "wb")))
+	if (secs > 0 && (dump = fopen("audio.raw", "wb")))
 		dump_left = secs * OUTPUT_RATE;
 
 	Result rc = ndspInit();

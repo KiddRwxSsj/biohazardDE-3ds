@@ -70,14 +70,23 @@ static void wait_for_start(void)
 	}
 }
 
+/* every path is relative to the data folder, the one on the SD root is where older versions had it */
+static void enter_data_dir(void)
+{
+	if (!access("sdmc:/3ds/reDe/biohazard.s3e", F_OK))
+		chdir("sdmc:/3ds/reDe");
+	else
+		chdir("sdmc:/reDe");
+}
+
 int main(void)
 {
 	void *entry;
 	int rc;
 
 	gfxInitDefault();
-	chdir(DATA_DIR);
-	log_file = fopen(DATA_DIR "/log.txt", "w");
+	enter_data_dir();
+	log_file = fopen("log.txt", "w");
 	config_load();
 	/* the bottom screen belongs to the touch UI unless it's turned off */
 	if (!port_option("BottomScreen", 1))
@@ -90,7 +99,7 @@ int main(void)
 	gl_init();
 	sound_init();
 
-	if (load_game(DATA_DIR "/biohazard.s3e", &entry)) {
+	if (load_game("biohazard.s3e", &entry)) {
 		wait_for_start();
 		goto out;
 	}
