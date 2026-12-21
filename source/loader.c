@@ -290,6 +290,7 @@ int load_game(const char *path, void **entry)
 	apply_patches(image, hdr.code_size);
 
 	veneer_base = image + veneer_off;
+	menu_hooks(image);
 	if (port_option("HideTouchHud", 1) || gl_bottom_ui())
 		hud_hooks(image);
 

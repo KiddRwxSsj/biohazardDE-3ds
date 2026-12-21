@@ -35,6 +35,7 @@ void controls_poll(void);
 int controls_finger(int *x, int *y);
 int controls_highlight(int *x, int *y, int *w, int *h);
 void touch_send(uint32_t id, int pressed, int x, int y);
+void menu_hooks(uint8_t *image);
 uint32_t auto_keys(void);
 void hud_hooks(uint8_t *image);
 void gl_icon_rect(int x, int y, int w, int h, int whole);

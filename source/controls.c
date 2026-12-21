@@ -605,3 +605,45 @@ void hud_hooks(uint8_t *image)
 		return;
 	*slot = (uint32_t)hud_pad_render;
 }
+
+/*
+ * Menu rows are laid out for a taller screen, the last ones end up below ours or
+ * get culled (Extras on the title). CIwGuiElement reads its properties through the
+ * bl at 0x12c64: value/unit pairs for x +0x14, y +0x1c, width +0x28, height +0x30,
+ * unit 1 is pixels and 8 is 1/4096 of the parent. Lists stack their rows again.
+ */
+#define ELEMENT_READ_CALL 0x12c64
+#define ELEMENT_READ 0x11170
+
+typedef void (*read_fn)(void *self);
+static read_fn element_read;
+
+static void menu_row_read(void *self)
+{
+	static const struct {
+		int w, h, y_unit, fit;
+	} rows[] = {
+		{ 3031, 55, 8, 40 },	/* title */
+		{ 3276, 60, 1, 54 },	/* options */
+		{ 3276, 50, 1, 42 },	/* languages */
+		{ 3031, 45, 1, 28 },	/* settings, sliders */
+		{ 3031, 40, 1, 28 },	/* settings, switches */
+	};
+	int32_t *o = self;
+
+	element_read(self);
+	if (o[0x14 / 4] != 2048 || o[0x18 / 4] != 8 || o[0x2c / 4] != 8 || o[0x34 / 4] != 1)
+		return;
+	for (unsigned i = 0; i < sizeof(rows) / sizeof(rows[0]); i++) {
+		if (o[0x28 / 4] == rows[i].w && o[0x30 / 4] == rows[i].h && o[0x20 / 4] == rows[i].y_unit) {
+			o[0x30 / 4] = rows[i].fit;
+			return;
+		}
+	}
+}
+
+void menu_hooks(uint8_t *image)
+{
+	element_read = (read_fn)(image + ELEMENT_READ + 1);
+	hook_call(image, ELEMENT_READ_CALL, menu_row_read);
+}
