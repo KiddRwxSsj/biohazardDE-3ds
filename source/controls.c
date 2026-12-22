@@ -198,6 +198,24 @@ static int step(int from, int dx, int dy)
 	return best;
 }
 
+/* Restore to Default has a blank value button on top of its row, only the row does anything */
+static void drop_covers(void)
+{
+	int n = 0;
+	for (int i = 0; i < ntargets; i++) {
+		int cover = 0;
+		for (int j = 0; j < ntargets && !cover; j++)
+			cover = slider_x[i] < 0 && targets[j].w > targets[i].w && targets[j].x <= targets[i].x &&
+				targets[j].x + targets[j].w >= targets[i].x + targets[i].w &&
+				abs(cy(&targets[j]) - cy(&targets[i])) < 4;
+		if (cover)
+			continue;
+		slider_x[n] = slider_x[i];
+		targets[n++] = targets[i];
+	}
+	ntargets = n;
+}
+
 /* corner icons (back, pages, skip) are reachable with their own buttons, so lists come first */
 static int is_corner(const rect *r)
 {
@@ -538,6 +556,7 @@ void controls_poll(void)
 	hud_release_all();
 	pad_held = 0;
 	finger_down = 0;
+	drop_covers();
 
 	/* the circle pad also moves the highlight, one step per push */
 	hidCircleRead(&cp);
